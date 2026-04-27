@@ -1,0 +1,171 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="drone_world">
+    <light name="sun" type="directional">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>1 1 1 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="iris_drone">
+      <static>true</static>
+      <pose>0 0 0.5 0 0 0</pose>
+      <link name="base_link">
+        <visual name="body">
+          <geometry>
+            <mesh>
+              <uri>file:///home/kisrane/drone_ws/src/drone_description/urdf/iris/meshes/iris.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.0 0.4 0.8 1</ambient>
+            <diffuse>0.0 0.4 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="prop1">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/kisrane/drone_ws/src/drone_description/urdf/iris/meshes/iris_prop_ccw.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <joint name="prop1_joint" type="revolute">
+        <parent>base_link</parent>
+        <child>prop1</child>
+        <pose>0.13 0.22 0.023 0 0 0</pose>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit><lower>-1e+16</lower><upper>1e+16</upper></limit>
+        </axis>
+      </joint>
+      <link name="prop2">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/kisrane/drone_ws/src/drone_description/urdf/iris/meshes/iris_prop_cw.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <joint name="prop2_joint" type="revolute">
+        <parent>base_link</parent>
+        <child>prop2</child>
+        <pose>0.13 -0.22 0.023 0 0 0</pose>
+        <axis>
+          <xyz>0 0 -1</xyz>
+          <limit><lower>-1e+16</lower><upper>1e+16</upper></limit>
+        </axis>
+      </joint>
+      <link name="prop3">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/kisrane/drone_ws/src/drone_description/urdf/iris/meshes/iris_prop_cw.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <joint name="prop3_joint" type="revolute">
+        <parent>base_link</parent>
+        <child>prop3</child>
+        <pose>-0.13 0.22 0.023 0 0 0</pose>
+        <axis>
+          <xyz>0 0 -1</xyz>
+          <limit><lower>-1e+16</lower><upper>1e+16</upper></limit>
+        </axis>
+      </joint>
+      <link name="prop4">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/kisrane/drone_ws/src/drone_description/urdf/iris/meshes/iris_prop_ccw.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <joint name="prop4_joint" type="revolute">
+        <parent>base_link</parent>
+        <child>prop4</child>
+        <pose>-0.13 -0.22 0.023 0 0 0</pose>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit><lower>-1e+16</lower><upper>1e+16</upper></limit>
+        </axis>
+      </joint>
+<plugin
+        filename="gz-sim-joint-controller-system"
+        name="gz::sim::systems::JointController">
+        <joint_name>prop1_joint</joint_name>
+        <use_force_commands>false</use_force_commands>
+        <p_gain>0.1</p_gain>
+      </plugin>
+      <plugin
+        filename="gz-sim-joint-controller-system"
+        name="gz::sim::systems::JointController">
+        <joint_name>prop2_joint</joint_name>
+        <use_force_commands>false</use_force_commands>
+        <p_gain>0.1</p_gain>
+      </plugin>
+      <plugin
+        filename="gz-sim-joint-controller-system"
+        name="gz::sim::systems::JointController">
+        <joint_name>prop3_joint</joint_name>
+        <use_force_commands>false</use_force_commands>
+        <p_gain>0.1</p_gain>
+      </plugin>
+      <plugin
+        filename="gz-sim-joint-controller-system"
+        name="gz::sim::systems::JointController">
+        <joint_name>prop4_joint</joint_name>
+        <use_force_commands>false</use_force_commands>
+        <p_gain>0.1</p_gain>
+      </plugin>
+    </model>
+  </world>
+</sdf>

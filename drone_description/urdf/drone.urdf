@@ -1,0 +1,157 @@
+<?xml version="1.0"?>
+<robot name="drone">
+
+  <!-- Base Link -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="0.3 0.3 0.05"/>
+      </geometry>
+      <material name="white">
+        <color rgba="0.9 0.9 0.9 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <!-- Arm 1 (avant gauche) -->
+  <link name="arm1">
+    <visual>
+      <geometry>
+        <cylinder radius="0.02" length="0.25"/>
+      </geometry>
+      <material name="gray">
+        <color rgba="0.3 0.3 0.3 1.0"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="arm1_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="arm1"/>
+    <origin xyz="0.15 0.15 0" rpy="0 0 0.785"/>
+  </joint>
+
+  <!-- Arm 2 (avant droit) -->
+  <link name="arm2">
+    <visual>
+      <geometry>
+        <cylinder radius="0.02" length="0.25"/>
+      </geometry>
+      <material name="gray"/>
+    </visual>
+  </link>
+  <joint name="arm2_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="arm2"/>
+    <origin xyz="0.15 -0.15 0" rpy="0 0 -0.785"/>
+  </joint>
+
+  <!-- Arm 3 (arrière gauche) -->
+  <link name="arm3">
+    <visual>
+      <geometry>
+        <cylinder radius="0.02" length="0.25"/>
+      </geometry>
+      <material name="gray"/>
+    </visual>
+  </link>
+  <joint name="arm3_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="arm3"/>
+    <origin xyz="-0.15 0.15 0" rpy="0 0 2.356"/>
+  </joint>
+
+  <!-- Arm 4 (arrière droit) -->
+  <link name="arm4">
+    <visual>
+      <geometry>
+        <cylinder radius="0.02" length="0.25"/>
+      </geometry>
+      <material name="gray"/>
+    </visual>
+  </link>
+  <joint name="arm4_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="arm4"/>
+    <origin xyz="-0.15 -0.15 0" rpy="0 0 -2.356"/>
+  </joint>
+
+  <!-- Propeller 1 -->
+  <link name="prop1">
+    <visual>
+      <geometry>
+        <cylinder radius="0.12" length="0.01"/>
+      </geometry>
+      <material name="orange">
+        <color rgba="1.0 0.4 0.0 1.0"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="prop1_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="prop1"/>
+    <origin xyz="0.22 0.22 0.03" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Propeller 2 -->
+  <link name="prop2">
+    <visual>
+      <geometry>
+        <cylinder radius="0.12" length="0.01"/>
+      </geometry>
+      <material name="orange"/>
+    </visual>
+  </link>
+  <joint name="prop2_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="prop2"/>
+    <origin xyz="0.22 -0.22 0.03" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Propeller 3 -->
+  <link name="prop3">
+    <visual>
+      <geometry>
+        <cylinder radius="0.12" length="0.01"/>
+      </geometry>
+      <material name="orange"/>
+    </visual>
+  </link>
+  <joint name="prop3_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="prop3"/>
+    <origin xyz="-0.22 0.22 0.03" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Propeller 4 -->
+  <link name="prop4">
+    <visual>
+      <geometry>
+        <cylinder radius="0.12" length="0.01"/>
+      </geometry>
+      <material name="orange"/>
+    </visual>
+  </link>
+  <joint name="prop4_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="prop4"/>
+    <origin xyz="-0.22 -0.22 0.03" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Camera -->
+  <link name="camera">
+    <visual>
+      <geometry>
+        <box size="0.05 0.05 0.05"/>
+      </geometry>
+      <material name="black">
+        <color rgba="0.1 0.1 0.1 1.0"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera"/>
+    <origin xyz="0 0 -0.05" rpy="0 0 0"/>
+  </joint>
+
+</robot>
